@@ -1,4 +1,8 @@
-from fastapi import FastAPI
+
+            status = "Warning"
+            recommendation = "Overwatering detected for Wheat. Pause irrigation."
+    else:
+        if moisture < 30:from fastapi import FastAPI
 from pydantic import BaseModel
 
 app = FastAPI(title="SIH Crop Management API")
@@ -27,10 +31,6 @@ def analyze_crop_health(data: CropDataInput):
             status = "Critical Warning"
             recommendation = "Soil is too dry for Wheat. Schedule watering within the next 24 hours."
         elif moisture > 50:
-            status = "Warning"
-            recommendation = "Overwatering detected for Wheat. Pause irrigation."
-    else:
-        if moisture < 30:
             status = "Warning"
             recommendation = "Soil moisture is low. Consider watering your crops soon."
 
